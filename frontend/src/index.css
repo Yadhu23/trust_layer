@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Theme Variables ─────────────────────────────────── */
+:root {
+  --bg-primary: #0a0c10;
+  --bg-secondary: #0d1117;
+  --bg-card: rgba(22, 27, 34, 0.7);
+  --bg-glass: rgba(13, 17, 23, 0.7);
+  --accent-blue: #58a6ff;
+  --accent-purple: #bc8cff;
+  --accent-cyan: #39d353;
+  --border-color: rgba(48, 54, 61, 0.6);
+  --text-main: #e6edf3;
+  --text-dim: #8b949e;
+  --trusted-green: #3fb950;
+  --monitor-yellow: #d29922;
+  --isolate-red: #f85149;
+}
+
+/* ── Base Styles ────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar Styling ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* ── Utility Classes ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ── Live Dot ───────────────────────────────────────────────── */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulseGlow 2s infinite;
+}
+
+/* ── Badge Styles ───────────────────────────────────────────── */
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-trusted {
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--trusted-green);
+  border: 1px solid var(--trusted-green);
+}
+
+.badge-monitor {
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--monitor-yellow);
+  border: 1px solid var(--monitor-yellow);
+}
+
+.badge-isolate {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--isolate-red);
+  border: 1px solid var(--isolate-red);
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(88, 166, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 5px rgba(88, 166, 255, 0.2);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ── Recharts Dark Theme ────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(48, 54, 61, 0.3);
+}
+
+.recharts-text {
+  fill: var(--text-dim) !important;
+  font-size: 0.75rem;
+}
